@@ -5,6 +5,7 @@
 3. [Using BingExcel](#TOC-Using-BingExcel)
   * [Using BingExcel with Maven](#TOC-BingExcel-With-Maven)
   * [Primitives Examples](#TOC-Primitives-Examples)
+  * [converter Examples](#TOC-Object-Examples)
   
 
 
@@ -119,4 +120,97 @@ Unfortunately ,You must to import manually  bingexcel.jar ,U can load the jar fo
 		}
 	}
 ```
+`@CellConfig` the value `index` relation the excel colume num,started 0.
+
+### <a name="TOC-Object-Examples"></a>Converter Examples
+
+```java
+    @Test
+	public void readExcelTest() throws URISyntaxException {
+		// InputStream in = Person.class.getResourceAsStream("/person.xlsx");
+		URL url = Salary.class.getResource("/salary.xlsx");
+		File f = new File(url.toURI());
+
+		BingExcel bing = BingExcelBuilder.toBuilder().builder();
+		try {
+			SheetVo<Salary> vo = bing.readFile(f, Salary.class, 1);
+			System.out.println(vo.getSheetIndex());
+			System.out.println(vo.getSheetName());
+			List<Salary> objectList = vo.getObjectList();
+			for (Salary salary : objectList) {
+				System.out.println(salary);
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+// model entity
+public  class Salary {
+		
+		@CellConfig(index = 1)
+		private String employNum;
+		
+		
+		@CellConfig(index = 12)
+		private Double salary;
+		
+		@CellConfig(index = 14)//使用默认转换器
+		private Date trueDate;
+		
+		@CellConfig(index = 13)
+		@BingConvertor(DateTestConverter.class)//自定义转换器
+		private Date atypiaDate;
+		
+		
+		
+		
+		// 其他变量可以这样定义。
+		private transient String test;
+
+		public String toString() {
+			return MoreObjects.toStringHelper(this.getClass()).omitNullValues()
+					.add("employNum", employNum)
+					.add("salary", salary)
+					.add("trueDate", trueDate)
+					 .add("atypiaDate", atypiaDate)
+					 
+					.toString();
+		}
+	}
+
+// user converter
+public  class DateTestConverter implements FieldValueConverter {
+
+
+		@Override
+		public void toObject(Object source) {
+			// TODO Auto-generated method stub
+
+		}
+
+		@Override
+		public boolean canConvert(Class<?> clz) {
+			return clz.equals(Date.class);
+		}
+
+		@Override
+		public Object fromString(String cell) {
+
+			if (StringUtils.isBlank(cell)) {
+				return null;
+			}
+			try {
+				return StringParseUtil.convertYMDT2Date(cell);
+			} catch (ParseException e) {
+				
+				throw new RuntimeException(e);
+			}
+		}
+
+	}
+```
+
+Note that the converter should implements FieldValueConverter.
 待续
