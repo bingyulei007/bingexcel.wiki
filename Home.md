@@ -64,7 +64,7 @@ To use BingExcel with Maven, you should to add  the following dependency in your
 </dependencies>
 ```
 
-Unfortunately ,You must to import manually  bingexcel.jar ,U can load the jar form [百度云-BingExcel](http://pan.baidu.com/s/1eQLjTXg) or [CSDN-BingExcel]().
+Unfortunately ,You must to import manually  bingexcel.jar ,U can load the jar form [百度云-BingExcel](http://pan.baidu.com/s/1eQLjTXg) or [CSDN-BingExcel](http://download.csdn.net/detail/bingyulei007/9469183).
 
 ### <a name="TOC-Primitives-Examples"></a>Primitives Examples
 
