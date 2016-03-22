@@ -1,0 +1,122 @@
+# Bingexcel User Guide
+
+1. [Overview](#TOC-Overview)
+2. [Goals for BingExcel](#TOC-Goals-for-BingExcel)
+3. [Using BingExcel](#TOC-Using-BingExcel)
+  * [Using BingExcel with Maven](#TOC-BingExcel-With-Maven)
+  * [Primitives Examples](#TOC-Primitives-Examples)
+  
+
+
+## <a name="TOC-Overview"></a>Overview
+
+BingExcel is a Java library that can be used to convert  Excel(MS) into their Java Objects representation. It can also be used to convert Java Object-list  to an Excel( which not done).
+
+
+## <a name="TOC-Goals-for-BingExcel"></a>Goals for BingExcel
+
+* Provide easy to use mechanisms  to convert Excel to Java Objects and vice-versa
+* Allow pre-existing `List objects` to be converted to and from Excel file
+* Allow custom read  big data
+
+
+
+
+## <a name="TOC-Using-BingExcel"></a>Using BingExcel
+
+The primary class to use is [`BingExcel`](https://github.com/bingyulei007/bingExcel/blob/master/excel/src/main/java/com/bing/excel/core/BingExcel.java) which you can just create by calling `BingExcelBuilder.builder()`. It is also a class  that can be used to registe a `FieldConverter` which can be used in field-conversion.
+
+## <a name="TOC-BingExcel-With-Maven"></a>Using BingExcel with Maven
+To use BingExcel with Maven, you should to add  the following dependency in your pom.xml:
+
+```xml
+<dependencies>
+    <dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>3.3.2</version>
+		</dependency> 
+		
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>3.13</version>
+		</dependency>
+
+		
+		<dependency>
+			<groupId>xerces</groupId>
+			<artifactId>xercesImpl</artifactId>
+			<version>2.11.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>3.13</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>com.google.guava</groupId>
+			<artifactId>guava</artifactId>
+			<version>18.0</version>
+		</dependency>
+</dependencies>
+```
+
+Unfortunately ,You must to import manually  bingexcel.jar ,U can load the jar form [百度云-BingExcel](http://pan.baidu.com/s/1eQLjTXg) or [CSDN-BingExcel]().
+
+### <a name="TOC-Primitives-Examples"></a>Primitives Examples
+
+```java
+    @Test
+	public void readExcelTest() throws URISyntaxException {
+		// InputStream in = Person.class.getResourceAsStream("/person.xlsx");
+		URL url = Person.class.getResource("/person.xlsx");
+		File f = new File(url.toURI());
+        //构造实例
+		BingExcel bing = BingExcelBuilder.toBuilder().builder();
+		try {
+			SheetVo<Person> vo = bing.readFile(f, Person.class, 1);
+			System.out.println(vo.getSheetIndex());
+			System.out.println(vo.getSheetName());
+			System.out.println(vo.getObjectList());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+// model entity
+	public static class Person {
+		@CellConfig(index = 1)
+		private int age;
+		@CellConfig(index = 0)
+		private String name;
+		@CellConfig(index = 3)
+		private Double salary;
+
+		public String getName() {
+			return name;
+		}
+
+		public void setName(String name) {
+			this.name = name;
+		}
+
+		public int getAge() {
+			return age;
+		}
+
+		public Double getSalary() {
+			return salary;
+		}
+
+		public String toString() {
+			return MoreObjects.toStringHelper(this.getClass()).omitNullValues()
+					.add("name", name).add("age", age).add("salary", salary)
+					.toString();
+		}
+	}
+```
+待续
