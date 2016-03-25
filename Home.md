@@ -6,7 +6,7 @@
   * [Using BingExcel with Maven](#TOC-BingExcel-With-Maven)
   * [Primitives Examples](#TOC-Primitives-Examples)
   * [converter Examples](#TOC-Object-Examples)
-  
+  * [converter Examples2 Global-converter](#TOC-Object-Examples2)
 
 
 ## <a name="TOC-Overview"></a>Overview
@@ -213,4 +213,35 @@ public  class DateTestConverter implements FieldValueConverter {
 ```
 
 Note that the converter should implements FieldValueConverter.
+## <a name="TOC-Object-Examples2"></a>converter Examples2 Global-converter
+U also can register a global converter for `BingExcel` .if you do, you might want to follow this advice.
+
+```java
+ BingExcelBuilder.toBuilder().registerFieldConverter(Date.class, new MyDateConverter()).builder();
+
+//define MyDateConverter
+public class MyDateConverter extends AbstractFieldConvertor{
+
+		@Override
+		public boolean canConvert(Class<?> clz) {
+			
+			return Date.class.isAssignableFrom(clz);
+		}
+
+		@Override
+		public Object fromString(String cell, ConverterHandler converterHandler,Class type) {
+			if (StringUtils.isBlank(cell)) {
+				return null;
+			}
+			try {
+                                //parse str to Date
+				return StringParseUtil.convertYMDT2Date(cell);
+			} catch (ParseException e) {
+
+				throw new RuntimeException(e);
+			}
+		}
+		
+	}
+```
 待续
