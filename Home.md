@@ -89,7 +89,7 @@ Unfortunately ,You must to import manually  bingexcel.jar ,U can load the jar fo
 	}
 
 // model entity
-	public static class Person {
+	public class Person {
 		@CellConfig(index = 1)
 		private int age;
 		@CellConfig(index = 0)
