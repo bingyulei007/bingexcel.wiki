@@ -8,7 +8,9 @@
   * [converter Examples](#TOC-Object-Examples)
   * [converter Examples2 Global-converter](#TOC-Object-Examples2)
 
-
+4. [Using Event model](#TOC-Using-Event)
+  * [BingExcelEvent provided]()
+  * [The underlying method For read excel]()
 ## <a name="TOC-Overview"></a>Overview
 
 BingExcel is a Java library that can be used to convert  Excel(MS) into their Java Objects representation. It can also be used to convert Java Object-list  to an Excel( which not done).
@@ -214,7 +216,7 @@ public  class DateTestConverter implements FieldValueConverter {
 
 Note that the converter should implements FieldValueConverter.
 ## <a name="TOC-Object-Examples2"></a>converter Examples2 Global-converter
-U also can register a global converter for `BingExcel` .if you do, you might want to follow this advice.
+U also can register a global converter for [`BingExcel`](https://github.com/bingyulei007/bingExcel/blob/master/excel/src/main/java/com/bing/excel/core/BingExcel.java) .if you do, you might want to follow this advice.
 
 ```java
  BingExcelBuilder.toBuilder().registerFieldConverter(Date.class, new MyDateConverter()).builder();
