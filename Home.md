@@ -93,7 +93,7 @@ Unfortunately ,You must to import manually  bingexcel.jar ,U can load the jar fo
 
 // model entity
 	public class Person {
-		@CellConfig(index = 1)
+		@CellConfig(index = 1)//对应excel中的列，从0开始
 		private int age;
 		@CellConfig(index = 0)
 		private String name;
