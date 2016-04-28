@@ -31,44 +31,26 @@ BingExcel is a Java library that can be used to convert  Excel(MS) into their Ja
 The primary class to use is [`BingExcel`](https://github.com/bingyulei007/bingExcel/blob/master/excel/src/main/java/com/bing/excel/core/BingExcel.java) which you can just create by calling `BingExcelBuilder.builder()`. It is also a class  that can be used to registe a `FieldConverter` which can be used in field-conversion.
 
 ## <a name="TOC-BingExcel-With-Maven"></a>Using BingExcel with Maven
-To use BingExcel with Maven, you should to add  the following dependency in your pom.xml:
+To use BingExcel with Maven, first，you should to add the remote repository in your **pom.xml**
+```xml
+<repositories>
+	<repository>
+		<id>hengyunabc-maven-repo</id>
+		<url>https://raw.githubusercontent.com/bingyulei007/maven-repo/master/repository</url>
+	</repository>
+</repositories>
+```
+then you should to add  the following dependency in your **pom.xml**:
 
 ```xml
-<dependencies>
-    <dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-lang3</artifactId>
-			<version>3.3.2</version>
-		</dependency> 
-		
-		<dependency>
-			<groupId>org.apache.poi</groupId>
-			<artifactId>poi</artifactId>
-			<version>3.13</version>
-		</dependency>
-
-		
-		<dependency>
-			<groupId>xerces</groupId>
-			<artifactId>xercesImpl</artifactId>
-			<version>2.11.0</version>
-		</dependency>
-
-		<dependency>
-			<groupId>org.apache.poi</groupId>
-			<artifactId>poi-ooxml</artifactId>
-			<version>3.13</version>
-		</dependency>
-		
-		<dependency>
-			<groupId>com.google.guava</groupId>
-			<artifactId>guava</artifactId>
-			<version>18.0</version>
-		</dependency>
-</dependencies>
+ <dependency>
+	<groupId>com.bing</groupId>
+	<artifactId>excel</artifactId>
+	<version>1.0-SNAPSHOT</version>
+ </dependency>
 ```
 
-Unfortunately ,You must to import manually  bingexcel.jar ,U can load the jar form [百度云-BingExcel](http://pan.baidu.com/s/1sjUXqJb) or [CSDN-BingExcel](http://download.csdn.net/detail/bingyulei007/9469183).
+
 
 ### <a name="TOC-Primitives-Examples"></a>Primitives Examples
 
