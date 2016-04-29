@@ -31,7 +31,8 @@ BingExcel is a Java library that can be used to convert  Excel(MS) into their Ja
 The primary class to use is [`BingExcel`](https://github.com/bingyulei007/bingExcel/blob/master/excel/src/main/java/com/bing/excel/core/BingExcel.java) which you can just create by calling `BingExcelBuilder.builder()`. It is also a class  that can be used to registe a `FieldConverter` which can be used in field-conversion.
 
 ## <a name="TOC-BingExcel-With-Maven"></a>Using BingExcel with Maven
-To use BingExcel with Maven, first，you should to add the remote repository in your **pom.xml**
++ To use BingExcel with Maven  
+   first，you should to add the remote repository in your **pom.xml**
 ```xml
 <repositories>
 	<repository>
@@ -39,8 +40,8 @@ To use BingExcel with Maven, first，you should to add the remote repository in 
 		<url>https://raw.githubusercontent.com/bingyulei007/maven-repo/master/repository</url>
 	</repository>
 </repositories>
-```
-then you should to add  the following dependency in your **pom.xml**:
+```  
+    then you should to add  the following dependency in your **pom.xml**:
 
 ```xml
  <dependency>
@@ -50,6 +51,10 @@ then you should to add  the following dependency in your **pom.xml**:
  </dependency>
 ```
 
++ The Specification about main used Class  
+`BingExcel`  
+`BingEventExcel`  
+`@CellConfig`  
 
 
 ### <a name="TOC-Primitives-Examples"></a>Primitives Examples
