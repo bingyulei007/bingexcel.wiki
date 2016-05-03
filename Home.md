@@ -36,8 +36,8 @@ The primary class to use is [`BingExcel`](https://github.com/bingyulei007/bingEx
 ```xml
 <repositories>
 	<repository>
-		<id>bingyulei-mvn-repo</id>
-		<url>https://raw.githubusercontent.com/bingyulei007/maven-repo/master/repository</url>
+			<id>bingyulei-mvn-repo</id>
+			<url>https://raw.github.com/bingyulei007/mvn-repo/master/repository</url>
 	</repository>
 </repositories>
 ```  
