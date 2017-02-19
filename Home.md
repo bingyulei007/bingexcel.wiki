@@ -32,23 +32,14 @@ The primary class to use is [`BingExcel`](https://github.com/bingyulei007/bingEx
 
 ## <a name="TOC-BingExcel-With-Maven"></a>Using BingExcel with Maven
 + To use BingExcel with Maven  
-   first，you should to add the remote repository in your **pom.xml**
-```xml
-<repositories>
-	<repository>
-			<id>bingyulei-mvn-repo</id>
-			<url>https://raw.github.com/bingyulei007/mvn-repo/master/repository</url>
-	</repository>
-</repositories>
-```  
-    then you should to add  the following dependency in your **pom.xml**:
+   first， you should to add  the following dependency in your **pom.xml**:
 
 ```xml
  <dependency>
-	<groupId>com.bing</groupId>
-	<artifactId>excel</artifactId>
-	<version>1.0-SNAPSHOT</version>
- </dependency>
+    <groupId>cn.com.binging</groupId>
+    <artifactId>excel</artifactId>
+    <version>2.1</version>
+</dependency>
 ```
 
 + The Specification about main used Class  
